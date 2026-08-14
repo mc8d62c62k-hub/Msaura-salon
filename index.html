@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MS.AURA — صالون تجميل نسائي | أبها</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream:   #F4EFE6;
+  --warm:    #EDE6D8;
+  --gold:    #B8915A;
+  --gold2:   #CFA96E;
+  --gold3:   #E8D5AA;
+  --dark:    #1A1510;
+  --wine:    #5A1B1B;
+  --muted:   #7A6A52;
+  --light:   #9C8B72;
+  --border:  rgba(184,145,90,0.2);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--dark);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;width:100%;z-index:999;background:rgba(244,239,230,0.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-in{max-width:1100px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Playfair Display',serif;font-size:1.15rem;letter-spacing:4px;color:var(--dark);text-decoration:none}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{font-size:0.8rem;letter-spacing:1.5px;color:var(--muted);text-decoration:none;transition:color .25s}
+.nav-links a:hover{color:var(--gold)}
+.nav-wa{background:var(--gold);color:#fff;padding:9px 20px;border-radius:40px;font-size:0.78rem;text-decoration:none;letter-spacing:.5px;transition:background .3s}
+.nav-wa:hover{background:var(--wine)}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer}
+.burger span{width:22px;height:1.5px;background:var(--dark);display:block}
+.mob-menu{display:none;flex-direction:column;background:var(--cream);border-top:1px solid var(--border);padding:16px 24px 20px}
+.mob-menu a{padding:10px 0;font-size:.95rem;color:var(--muted);text-decoration:none;border-bottom:1px solid rgba(0,0,0,.05)}
+.mob-menu.open{display:flex}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 24px 60px;position:relative;overflow:hidden;background:var(--cream)}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 60% 30%,rgba(184,145,90,0.1) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 20% 80%,rgba(90,27,27,0.06) 0%,transparent 60%);pointer-events:none}
+.hero-arc{position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(540px,90vw);height:52vh;border:1px solid rgba(184,145,90,0.15);border-radius:0 0 50% 50%/0 0 40% 40%;border-top:none;pointer-events:none}
+
+.badge{width:130px;height:130px;border-radius:50%;border:1px solid rgba(184,145,90,0.45);background:var(--warm);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 28px;position:relative;box-shadow:0 0 50px rgba(184,145,90,0.12)}
+.badge::before{content:'✦';position:absolute;top:-9px;left:50%;transform:translateX(-50%);color:var(--gold);font-size:10px;background:var(--cream);padding:0 7px}
+.badge-name{font-family:'Playfair Display',serif;font-size:1.5rem;letter-spacing:3px;color:var(--dark)}
+.badge-sub{font-size:0.48rem;letter-spacing:5px;color:var(--gold);margin-top:5px;text-transform:uppercase}
+
+.hero-tag{font-size:0.62rem;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.6rem,6.5vw,4.8rem);font-weight:400;line-height:1.2;color:var(--dark);margin-bottom:18px;max-width:640px}
+.hero h1 em{color:var(--gold)}
+.hero p{font-size:1rem;line-height:1.9;color:var(--muted);max-width:420px;margin:0 auto 36px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn-g{background:var(--gold);color:#fff;padding:13px 30px;border-radius:40px;text-decoration:none;font-size:.88rem;letter-spacing:.5px;transition:all .3s;box-shadow:0 6px 22px rgba(184,145,90,0.3)}
+.btn-g:hover{background:var(--wine);transform:translateY(-2px)}
+.btn-o{border:1.5px solid var(--gold);color:var(--gold);padding:13px 30px;border-radius:40px;text-decoration:none;font-size:.88rem;letter-spacing:.5px;transition:all .3s}
+.btn-o:hover{background:var(--gold);color:#fff}
+
+/* ── SERVICES SECTION (الأولى) ── */
+.services-sec{padding:80px 24px;background:var(--warm)}
+.sec-tag{display:block;text-align:center;font-size:.62rem;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.8vw,2.7rem);font-weight:400;text-align:center;color:var(--dark);margin-bottom:48px;line-height:1.3}
+.sec-title em{color:var(--gold)}
+
+/* Category icons grid */
+.cat-icons{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:720px;margin:0 auto 48px}
+@media(max-width:600px){.cat-icons{grid-template-columns:repeat(2,1fr)}}
+
+.cat-icon-btn{background:var(--cream);border:1.5px solid var(--border);border-radius:20px;padding:24px 16px;text-align:center;cursor:pointer;transition:all .3s;position:relative;overflow:hidden;font-family:'Tajawal',sans-serif;-webkit-tap-highlight-color:transparent}
+.cat-icon-btn::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--gold);transform:scaleX(0);transition:transform .35s}
+.cat-icon-btn:hover,.cat-icon-btn.active{background:var(--dark);border-color:var(--dark);transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,0.15)}
+.cat-icon-btn:hover::after,.cat-icon-btn.active::after{transform:scaleX(1)}
+.cat-icon-btn:hover .ci-icon,.cat-icon-btn.active .ci-icon{filter:none}
+.cat-icon-btn:hover .ci-label,.cat-icon-btn.active .ci-label{color:var(--gold2)}
+.ci-icon{font-size:2.2rem;margin-bottom:10px;display:block;transition:.3s}
+.ci-label{font-size:.82rem;color:var(--muted);font-weight:500;letter-spacing:.5px;transition:.3s}
+.cat-icon-btn.active .ci-label{color:var(--gold2)}
+
+/* Price panel */
+.price-panel{display:none;max-width:900px;margin:0 auto;animation:fadeUp .38s ease both}
+.price-panel.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+.p-group{margin-bottom:36px}
+.p-group:last-child{margin-bottom:0}
+.p-group-title{font-family:'Playfair Display',serif;font-size:.95rem;font-style:italic;color:var(--gold);letter-spacing:2px;padding-bottom:10px;border-bottom:1px solid var(--border);margin-bottom:16px}
+.p-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+@media(max-width:480px){.p-grid{grid-template-columns:1fr}}
+.p-item{display:flex;justify-content:space-between;align-items:center;background:var(--cream);border:1px solid var(--border);border-radius:14px;padding:14px 18px;transition:all .25s;position:relative;overflow:hidden}
+.p-item::before{content:'';position:absolute;right:0;top:0;bottom:0;width:3px;background:var(--gold);transform:scaleY(0);transform-origin:bottom;transition:transform .3s}
+.p-item:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,.07)}
+.p-item:hover::before{transform:scaleY(1)}
+.p-name{font-size:.9rem;color:var(--dark);font-weight:500}
+.p-sub{font-size:.68rem;color:var(--light);margin-top:2px}
+.p-price{font-family:'Playfair Display',serif;font-size:1rem;color:var(--gold);white-space:nowrap;margin-right:8px}
+
+/* ── WHY ── */
+.why{padding:80px 24px}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;max-width:960px;margin:0 auto}
+.why-card{background:var(--warm);border:1px solid var(--border);border-radius:20px;padding:32px 22px;text-align:center;transition:all .3s}
+.why-card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(0,0,0,.09)}
+.why-ico{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin:0 auto 16px;box-shadow:0 4px 18px rgba(184,145,90,0.28)}
+.why-title{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--dark);margin-bottom:8px}
+.why-desc{font-size:.85rem;line-height:1.8;color:var(--muted)}
+
+/* ── HOURS ── */
+.hours{padding:80px 24px;background:var(--dark)}
+.hours .sec-tag{color:var(--gold2)}
+.hours .sec-title{color:#F4EFE6}
+.hours-wrap{max-width:460px;margin:0 auto;border:1px solid rgba(184,145,90,0.18);border-radius:20px;overflow:hidden}
+.h-row{display:flex;justify-content:space-between;align-items:center;padding:15px 26px;border-bottom:1px solid rgba(255,255,255,0.05)}
+.h-row:last-child{border-bottom:none}
+.h-row.today-row{background:rgba(184,145,90,0.1)}
+.h-day{font-size:.88rem;color:rgba(244,239,230,0.6)}
+.h-time{font-size:.88rem;color:var(--gold2);letter-spacing:1px}
+.h-time.off{color:rgba(255,255,255,.22);font-style:italic}
+.today-pill{font-size:.58rem;letter-spacing:1px;background:var(--gold);color:#fff;padding:2px 8px;border-radius:20px;margin-right:8px}
+
+/* ── CONTACT ── */
+.contact{padding:80px 24px;background:var(--warm)}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;max-width:840px;margin:0 auto}
+.c-card{background:var(--cream);border:1px solid var(--border);border-radius:20px;padding:28px 18px;text-align:center;text-decoration:none;color:inherit;display:block;transition:all .3s}
+.c-card:hover{transform:translateY(-5px);box-shadow:0 14px 36px rgba(0,0,0,.09)}
+.c-ico{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin:0 auto 14px;box-shadow:0 4px 18px rgba(184,145,90,0.28)}
+.c-lbl{font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:var(--light);margin-bottom:6px}
+.c-val{font-size:.95rem;color:var(--dark);font-weight:500;line-height:1.5}
+
+/* ── CTA ── */
+.cta{padding:72px 24px;background:linear-gradient(135deg,var(--wine),#3D1010);text-align:center;position:relative;overflow:hidden}
+.cta::before{content:'MS.AURA';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:'Playfair Display',serif;font-size:12rem;color:rgba(255,255,255,0.03);white-space:nowrap;pointer-events:none;letter-spacing:8px}
+.cta h2{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,4vw,2.6rem);color:#fff;margin-bottom:12px;position:relative}
+.cta p{color:rgba(255,255,255,.55);font-size:.95rem;margin-bottom:28px;position:relative}
+
+/* ── FOOTER ── */
+footer{background:var(--dark);padding:44px 24px 24px;border-top:1px solid rgba(184,145,90,.12)}
+.foot-in{max-width:960px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:36px;margin-bottom:36px}
+@media(max-width:640px){.foot-in{grid-template-columns:1fr;gap:24px}}
+.f-brand .logo{display:block;margin-bottom:12px}
+.f-brand p{font-size:.8rem;color:rgba(244,239,230,.35);line-height:1.8}
+.f-col h4{font-size:.6rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.f-col a,.f-col li{font-size:.82rem;color:rgba(244,239,230,.4);text-decoration:none;display:block;margin-bottom:8px;list-style:none;transition:color .2s}
+.f-col a:hover{color:var(--gold2)}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:20px;text-align:center;font-size:.72rem;color:rgba(244,239,230,.2);letter-spacing:.5px}
+
+/* ── FAB ── */
+.fab-wrap{position:fixed;bottom:22px;left:22px;display:flex;flex-direction:column;gap:10px;z-index:900}
+.fab{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.35rem;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.18);transition:transform .3s}
+.fab:hover{transform:scale(1.1)}
+.fab-wa{background:#25D366}
+.fab-call{background:var(--gold)}
+.fab-map{background:#E8472A}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s ease}
+.rv.show{opacity:1;transform:none}
+
+@media(max-width:700px){
+  .nav-links,.nav-wa{display:none}
+  .burger{display:flex}
+  .why-grid{grid-template-columns:1fr}
+  .cat-icons{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-in">
+    <a class="logo" href="#top">MS<span>.</span>AURA</a>
+    <ul class="nav-links">
+      <li><a href="#services">الخدمات</a></li>
+      <li><a href="#why">لماذا نحن</a></li>
+      <li><a href="#hours">أوقات العمل</a></li>
+      <li><a href="#contact">تواصلي معنا</a></li>
+    </ul>
+    <a href="https://wa.me/966573578760" class="nav-wa">احجزي الآن ✦</a>
+    <button class="burger" onclick="document.getElementById('mob').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mob-menu" id="mob">
+    <a href="#services"  onclick="document.getElementById('mob').classList.remove('open')">الخدمات</a>
+    <a href="#why"       onclick="document.getElementById('mob').classList.remove('open')">لماذا نحن</a>
+    <a href="#hours"     onclick="document.getElementById('mob').classList.remove('open')">أوقات العمل</a>
+    <a href="#contact"   onclick="document.getElementById('mob').classList.remove('open')">تواصلي معنا</a>
+    <a href="https://wa.me/966573578760" style="color:var(--gold);margin-top:6px">احجزي الآن ✦</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-arc"></div>
+  <div class="badge">
+    <div class="badge-name">MS.AURA</div>
+    <div class="badge-sub">Beauty Salon</div>
+  </div>
+  <p class="hero-tag">✦ &nbsp; أبها — بجانب حديقة الموظفين &nbsp; ✦</p>
+  <h1>جمالكِ ليس تفصيلاً<br><em>إنه أولويتنا</em></h1>
+  <p>في MS.AURA نؤمن بأن كل لمسة عناية هي استثمار في ثقتكِ بنفسكِ — مساحة هادئة وراقية تخرجين منها بأبهى صورة.</p>
+  <div class="hero-btns">
+    <a href="#services"                    class="btn-g">استعرضي الخدمات</a>
+    <a href="https://wa.me/966573578760"   class="btn-o">💬 &nbsp;واتساب</a>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-sec" id="services">
+  <span class="sec-tag">قائمة الخدمات والأسعار</span>
+  <h2 class="sec-title">اختاري <em>ما يناسبكِ</em></h2>
+
+  <!-- ICON GRID -->
+  <div class="cat-icons">
+    <button class="cat-icon-btn active" onclick="openCat('amal',this)">
+      <span class="ci-icon">👩‍🎨</span>
+      <div class="ci-label">الأخصائية أمل</div>
+    </button>
+    <button class="cat-icon-btn" onclick="openCat('hair',this)">
+      <span class="ci-icon">💇‍♀️</span>
+      <div class="ci-label">العناية بالشعر</div>
+    </button>
+    <button class="cat-icon-btn" onclick="openCat('treatments',this)">
+      <span class="ci-icon">🧴</span>
+      <div class="ci-label">معالجات الشعر</div>
+    </button>
+    <button class="cat-icon-btn" onclick="openCat('color',this)">
+      <span class="ci-icon">🎨</span>
+      <div class="ci-label">صبغات الشعر</div>
+    </button>
+    <button class="cat-icon-btn" onclick="openCat('nails',this)">
+      <span class="ci-icon">💅</span>
+      <div class="ci-label">الأظافر</div>
+    </button>
+    <button class="cat-icon-btn" onclick="openCat('brows',this)">
+      <span class="ci-icon">✨</span>
+      <div class="ci-label">حواجب وبشرة</div>
+    </button>
+    <button class="cat-icon-btn" onclick="openCat('makeup',this)">
+      <span class="ci-icon">💄</span>
+      <div class="ci-label">مكياج وتسريحات</div>
+    </button>
+  </div>
+
+  <!-- PANEL: HAIR -->
+  <div class="price-panel" id="pp-hair">
+    <div class="p-group">
+      <div class="p-group-title">الاستشوار</div>
+      <div class="p-grid">
+        <div class="p-item"><div><div class="p-name">قصير</div></div><div class="p-price">50 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">وسط</div></div><div class="p-price">70 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">طويل</div></div><div class="p-price">90 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">طويل جداً</div></div><div class="p-price">110 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">طويل جداً جداً</div></div><div class="p-price">130 ر.س</div></div>
+      </div>
+    </div>
+    <div class="p-group">
+      <div class="p-group-title">الفير</div>
+      <div class="p-grid">
+        <div class="p-item"><div><div class="p-name">فير قصير</div></div><div class="p-price">40 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">فير وسط</div></div><div class="p-price">60 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">فير طويل</div></div><div class="p-price">80 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">فير طويل جداً</div></div><div class="p-price">100 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">فير طويل جداً جداً</div></div><div class="p-price">120 ر.س</div></div>
+      </div>
+    </div>
+    <div class="p-group">
+      <div class="p-group-title">قص الشعر</div>
+      <div class="p-grid">
+        <div class="p-item"><div><div class="p-name">قصير</div></div><div class="p-price">80 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">وسط</div></div><div class="p-price">100 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">طويل</div></div><div class="p-price">115 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">طويل جداً</div></div><div class="p-price">130 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">طويل جداً جداً</div></div><div class="p-price">150 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">تحديد أطراف</div></div><div class="p-price">58 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">غرة</div></div><div class="p-price">30 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">بوي بالمقص</div></div><div class="p-price">80 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">بوي بالماكينة</div></div><div class="p-price">60 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">رتوش</div></div><div class="p-price">35 ر.س</div></div>
+      </div>
+    </div>
+    <div class="p-group">
+      <div class="p-group-title">التسريحات</div>
+      <div class="p-grid">
+        <div class="p-item"><div><div class="p-name">لف بنس</div></div><div class="p-price">9 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">ظفائر</div><div class="p-sub">تبدأ من</div></div><div class="p-price">20 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">تسريحات متنوعة</div><div class="p-sub">تبدأ من</div></div><div class="p-price">150 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">تصفيف الكيرلي</div><div class="p-sub">تبدأ من</div></div><div class="p-price">150 ر.س</div></div>
+      </div>
+    </div>
+    <div class="p-group">
+      <div class="p-group-title">غسيل الشعر</div>
+      <div class="p-grid">
+        <div class="p-item"><div><div class="p-name">غسيل عادي</div></div><div class="p-price">23 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">غسيل كريستاس</div></div><div class="p-price">50 ر.س</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL: TREATMENTS -->
+  <div class="price-panel" id="pp-treatments">
+    <div class="p-group">
+      <div class="p-group-title">معالجات الشعر</div>
+      <div class="p-grid">
+        <div class="p-item"><div><div class="p-name">فيلر الشعر</div><div class="p-sub">حسب الطول</div></div><div class="p-price">150 — 400 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">معالج تريندي</div><div class="p-sub">حسب الطول</div></div><div class="p-price">290 — 550 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">معالج كيفن مورفي</div><div class="p-sub">حسب الطول</div></div><div class="p-price">280 — 500 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">ديتوكس العادي</div></div><div class="p-price">75 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name" style="line-height: 1.6;">ديتوكس العميق<br><span style="font-size: 0.85em; color: var(--light); font-weight: 500;">Nashi</span><br><span style="font-size: 0.8em; color: var(--light); margin-top: 5px; display: block;">(٤ خطوات + خاصية النانو + انبولات موازنة افراز الدهون)</span></div></div><div class="p-price">265 ر.س</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL: COLOR -->
+  <div class="price-panel" id="pp-color">
+    <div class="p-group">
+      <div class="p-group-title">صبغات الشعر</div>
+      <div class="p-grid">
+        <div class="p-item"><div><div class="p-name">اللون الواحد</div><div class="p-sub">تبدأ من</div></div><div class="p-price">300 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">هايلايت</div><div class="p-sub">تبدأ من</div></div><div class="p-price">600 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">جذور أسود</div></div><div class="p-price">100 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">جذور لون</div></div><div class="p-price">200 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">رنساج</div><div class="p-sub">تبدأ من</div></div><div class="p-price">200 ر.س</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL: NAILS -->
+  <div class="price-panel" id="pp-nails">
+    <div class="p-group">
+      <div class="p-group-title">مانيكير وباديكير</div>
+      <div class="p-grid">
+        <div class="p-item"><div><div class="p-name">مانيكير أيدي</div></div><div class="p-price">65 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">باديكير أرجل</div></div><div class="p-price">80 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">باديكير أرجل مغربي</div></div><div class="p-price">125 ر.س</div></div>
+      </div>
+    </div>
+    <div class="p-group">
+      <div class="p-group-title">ألوان الأظافر</div>
+      <div class="p-grid">
+        <div class="p-item"><div><div class="p-name">لون عادي</div></div><div class="p-price">20 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">لون فرنسي</div></div><div class="p-price">35 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">لون جل</div></div><div class="p-price">50 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">لون جل فرنسي</div></div><div class="p-price">65 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">إزالة لون جل</div></div><div class="p-price">60 ر.س</div></div>
+      </div>
+    </div>
+    <div class="p-group">
+      <div class="p-group-title">تركيب وتجميل الأظافر</div>
+      <div class="p-grid">
+        <div class="p-item"><div><div class="p-name">تركيب وبرد أظافر</div></div><div class="p-price">50 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">برد الأظافر</div></div><div class="p-price">30 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">رسم الأظافر</div><div class="p-sub">للإصبع الواحد</div></div><div class="p-price">10 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">ستكر أظافر</div></div><div class="p-price">5 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">إزالة تركيب الأظافر</div></div><div class="p-price">25 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">اكستنشن أظافر</div></div><div class="p-price">350 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">رتوش اكستنشن أظافر</div></div><div class="p-price">120 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">إزالة اكستنشن أظافر</div></div><div class="p-price">100 ر.س</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL: BROWS -->
+  <div class="price-panel" id="pp-brows">
+    <div class="p-group">
+      <div class="p-group-title">العناية بالحواجب</div>
+      <div class="p-grid">
+        <div class="p-item"><div><div class="p-name">تشقير حواجب</div></div><div class="p-price">35 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">صبغة حواجب</div></div><div class="p-price">35 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">رفع حواجب</div></div><div class="p-price">230 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">رفع حواجب مع صبغة</div></div><div class="p-price">270 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">رفع رموش</div></div><div class="p-price">250 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">رفع رموش مع صبغة</div></div><div class="p-price">290 ر.س</div></div>
+      </div>
+    </div>
+    <div class="p-group">
+      <div class="p-group-title">فتلة وإزالة الشعر</div>
+      <div class="p-grid">
+        <div class="p-item"><div><div class="p-name">فتلة وجه كامل</div><div class="p-sub">بدون حواجب</div></div><div class="p-price">65 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">فتلة شنب</div></div><div class="p-price">25 ر.س</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL: MAKEUP -->
+  <div class="price-panel" id="pp-makeup">
+    <div class="p-group">
+      <div class="p-group-title">مكياج</div>
+      <div class="p-grid">
+        <div class="p-item"><div><div class="p-name">مكياج</div><div class="p-sub">تبدأ من</div></div><div class="p-price">350 ر.س</div></div>
+      </div>
+    </div>
+    <div class="p-group">
+      <div class="p-group-title">تسريحات الشعر</div>
+      <div class="p-grid">
+        <div class="p-item"><div><div class="p-name">تسريحات الشعر</div><div class="p-sub">تبدأ من</div></div><div class="p-price">150 ر.س</div></div>
+      </div>
+    </div>
+  </div>
+  <!-- PANEL: AMAL -->
+  <div class="price-panel active" id="pp-amal">
+    <div class="p-group">
+      <div class="p-group-title" style="font-family:'Tajawal',sans-serif;font-style:normal;font-weight:700;color:var(--dark);font-size:1rem;border-bottom:2px solid var(--gold);padding-bottom:10px">
+        ✂️ قص + 🚿 غسيل + 💬 استشارة <span style="color: var(--light); font-size: 0.9em;">(بدون استشوار)</span> — فئة A
+      </div>
+      <div class="p-grid">
+        <div class="p-item"><div><div class="p-name">قصير</div></div><div class="p-price">195 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">وسط</div></div><div class="p-price">225 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">طويل</div></div><div class="p-price">275 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">طويل جداً</div></div><div class="p-price">325 ر.س</div></div>
+      </div>
+    </div>
+    <div class="p-group">
+      <div class="p-group-title" style="font-family:'Tajawal',sans-serif;font-style:normal;font-weight:700;color:var(--dark);font-size:1rem;border-bottom:2px solid var(--gold);padding-bottom:10px">
+        ✂️ قص فقط <span style="color: var(--light); font-size: 0.9em;">(بدون استشوار)</span> — فئة B
+      </div>
+      <div class="p-grid">
+        <div class="p-item"><div><div class="p-name">قصير</div></div><div class="p-price">155 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">وسط</div></div><div class="p-price">185 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">طويل</div></div><div class="p-price">235 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">طويل جداً</div></div><div class="p-price">285 ر.س</div></div>
+      </div>
+    </div>
+    <div class="p-group">
+      <div class="p-group-title" style="font-family:'Tajawal',sans-serif;font-style:normal;font-weight:700;color:var(--dark);font-size:1rem;border-bottom:2px solid var(--gold);padding-bottom:10px">
+        ✂️ خدمات منفردة <span style="color: var(--light); font-size: 0.9em;">(بدون استشوار)</span> — فئة C
+      </div>
+      <div class="p-grid">
+        <div class="p-item"><div><div class="p-name">غرة</div></div><div class="p-price">50 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">تحديد</div></div><div class="p-price">100 ر.س</div></div>
+        <div class="p-item"><div><div class="p-name">غرة وتحديد</div></div><div class="p-price">150 ر.س</div></div>
+      </div>
+    </div>
+  </div>
+
+</section>
+<section class="why" id="why">
+  <span class="sec-tag">لماذا نحن</span>
+  <h2 class="sec-title">ما يجعل تجربتكِ <em>مختلفة</em></h2>
+  <div class="why-grid">
+    <div class="why-card rv">
+      <div class="why-ico">🌿</div>
+      <h3 class="why-title">منتجات عالمية حصرية</h3>
+      <p class="why-desc">نستخدم حصراً ماركات تجميل عالمية معتمدة تضمن نتائج استثنائية مع الحفاظ التام على صحة شعركِ وبشرتكِ.</p>
+    </div>
+    <div class="why-card rv">
+      <div class="why-ico">💎</div>
+      <h3 class="why-title">خبيرات معتمدات</h3>
+      <p class="why-desc">فريقنا من المتخصصات ذوات الخبرة المعتمدة — كل واحدة منهن تقدم أعلى مستوى من الإتقان والاحترافية.</p>
+    </div>
+    <div class="why-card rv">
+      <div class="why-ico">🕊️</div>
+      <h3 class="why-title">أجواء هادئة وراقية</h3>
+      <p class="why-desc">صُمِّم الصالون ليكون ملاذكِ الهادئ — بعيداً عن الصخب، قريباً من الرفاهية التي تستحقينها.</p>
+    </div>
+    <div class="why-card rv">
+      <div class="why-ico">✂️</div>
+      <h3 class="why-title">خدمات متكاملة في مكان واحد</h3>
+      <p class="why-desc">من الشعر إلى الأظافر، من البشرة إلى المكياج — كل ما تحتاجينه تجدينه عندنا دون الحاجة للتنقل.</p>
+    </div>
+    <div class="why-card rv">
+      <div class="why-ico">📅</div>
+      <h3 class="why-title">حجوزات مرنة وسريعة</h3>
+      <p class="why-desc">تواصلي معنا عبر واتساب في أي وقت وحددي موعدكِ بكل سهولة — نحترم وقتكِ ونلتزم بمواعيدنا.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS -->
+<section class="hours" id="hours">
+  <span class="sec-tag">أوقات العمل</span>
+  <h2 class="sec-title">نحن بانتظاركِ <em>دائماً</em></h2>
+  <div class="hours-wrap rv">
+    <div class="h-row"><span class="h-day">الاثنين</span><span class="h-time">2:00 مساءً — 10:00 مساءً</span></div>
+    <div class="h-row"><span class="h-day">الثلاثاء</span><span class="h-time">2:00 مساءً — 10:00 مساءً</span></div>
+    <div class="h-row"><span class="h-day">الأربعاء</span><span class="h-time">2:00 مساءً — 10:00 مساءً</span></div>
+    <div class="h-row"><span class="h-day">الخميس</span><span class="h-time">2:00 مساءً — 10:00 مساءً</span></div>
+    <div class="h-row"><span class="h-day">الجمعة</span><span class="h-time">2:00 مساءً — 10:00 مساءً</span></div>
+    <div class="h-row"><span class="h-day">السبت</span><span class="h-time">2:00 مساءً — 10:00 مساءً</span></div>
+    <div class="h-row"><span class="h-day">الأحد</span><span class="h-time off">مغلق</span></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <span class="sec-tag">تواصلي معنا</span>
+  <h2 class="sec-title">نسعد <em>بخدمتكِ دائماً</em></h2>
+  <div class="contact-grid">
+    <a href="tel:0573578760" class="c-card rv">
+      <div class="c-ico">📞</div>
+      <div class="c-lbl">اتصال مباشر</div>
+      <div class="c-val">0573578760</div>
+    </a>
+    <a href="https://wa.me/966573578760" class="c-card rv">
+      <div class="c-ico">💬</div>
+      <div class="c-lbl">واتساب</div>
+      <div class="c-val">تواصلي الآن</div>
+    </a>
+    <a href="https://www.instagram.com/msaura.salon" target="_blank" class="c-card rv">
+      <div class="c-ico">📸</div>
+      <div class="c-lbl">إنستغرام</div>
+      <div class="c-val">@msaura.salon</div>
+    </a>
+    <a href="https://www.tiktok.com/@ms.aura46" target="_blank" class="c-card rv">
+      <div class="c-ico">🎵</div>
+      <div class="c-lbl">تيك توك</div>
+      <div class="c-val">@ms.aura46</div>
+    </a>
+    <a href="https://maps.app.goo.gl/aUKawkHUjT6zh5XFA" target="_blank" class="c-card rv">
+      <div class="c-ico">📍</div>
+      <div class="c-lbl">الموقع</div>
+      <div class="c-val">أبها — بجانب حديقة الموظفين</div>
+    </a>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta">
+  <h2>هل أنتِ مستعدة لتجربة <em style="color:var(--gold2)">مختلفة</em>؟</h2>
+  <p>احجزي موعدكِ الآن وتمتعي بأجواء راقية وعناية احترافية تليق بكِ</p>
+  <a href="https://wa.me/966573578760" class="btn-g">💬 &nbsp;احجزي عبر واتساب</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-in">
+    <div class="f-brand">
+      <a class="logo" href="#top">MS<span>.</span>AURA</a>
+      <p>صالون تجميل نسائي راقٍ في أبها — نقدم تجربة عناية متكاملة تجمع بين الأناقة والاحترافية.</p>
+    </div>
+    <div class="f-col">
+      <h4>الخدمات</h4>
+      <li>العناية بالشعر</li>
+      <li>معالجات الشعر</li>
+      <li>صبغات الشعر</li>
+      <li>الأظافر والمانيكير</li>
+      <li>العناية بالحواجب</li>
+      <li>مكياج وتسريحات</li>
+    </div>
+    <div class="f-col">
+      <h4>تواصلي معنا</h4>
+      <a href="tel:0573578760">📞 0573578760</a>
+      <a href="https://wa.me/966573578760">💬 واتساب</a>
+      <a href="https://www.instagram.com/msaura.salon" target="_blank">📸 @msaura.salon</a>
+      <a href="https://www.tiktok.com/@ms.aura46" target="_blank">🎵 @ms.aura46</a>
+      <a href="https://maps.app.goo.gl/aUKawkHUjT6zh5XFA" target="_blank">📍 أبها — حديقة الموظفين</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    © 2025 MS.AURA Beauty Salon — جميع الحقوق محفوظة · أبها، المملكة العربية السعودية
+  </div>
+</footer>
+
+<!-- FAB -->
+<div class="fab-wrap">
+  <a href="https://wa.me/966573578760"                             class="fab fab-wa"   title="واتساب">💬</a>
+  <a href="tel:0573578760"                                         class="fab fab-call" title="0573578760">📞</a>
+  <a href="https://maps.app.goo.gl/aUKawkHUjT6zh5XFA" target="_blank" class="fab fab-map"  title="الموقع">📍</a>
+</div>
+
+<script>
+/* Category switching */
+function openCat(id, el) {
+  document.querySelectorAll('.price-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.cat-icon-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('pp-' + id).classList.add('active');
+  el.classList.add('active');
+  setTimeout(() => {
+    document.getElementById('pp-' + id).scrollIntoView({behavior:'smooth', block:'start'});
+  }, 50);
+}
+
+/* Highlight today */
+const days = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const tod = days[new Date().getDay()];
+document.querySelectorAll('.h-row').forEach(r => {
+  if (r.querySelector('.h-day')?.textContent.trim() === tod) {
+    r.classList.add('today-row');
+    const pill = document.createElement('span');
+    pill.className = 'today-pill'; pill.textContent = 'اليوم';
+    r.querySelector('.h-day').prepend(pill);
+  }
+});
+
+/* Scroll reveal */
+const obs = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('show'); }), {threshold:0.1});
+document.querySelectorAll('.rv').forEach(el => obs.observe(el));
+
+/* Nav scroll shadow */
+window.addEventListener('scroll', () => {
+  document.querySelector('nav').style.boxShadow = window.scrollY > 10 ? '0 2px 20px rgba(0,0,0,0.08)' : 'none';
+});
+</script>
+</body>
+</html>
